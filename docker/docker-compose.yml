@@ -1,0 +1,16 @@
+﻿version: "3.9"
+services:
+  db:
+    image: postgres:16
+    container_name: grf_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: grf_admin
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: global_risk_fusion
+    ports:
+      - "5432:5432"
+    volumes:
+      - grf_pgdata:/var/lib/postgresql/data
+volumes:
+  grf_pgdata:
